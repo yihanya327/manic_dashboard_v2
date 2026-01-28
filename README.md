@@ -37,7 +37,7 @@ manic_dashboard_v2/
 ### 1. PnL 概览 (pnl-overview)
 - **SQL 文件**: `manic_dashboard_sqls/metrics_pnl.sql`
 - **UI 设计**: `prd/ui/UI_DESIGN_DOCUMENT.md` - 模块1
-- **状态**: ✅ SQL 已实现
+
 - **年度目标配置**:
   - Total Stake: $62,897,715
   - Revenue: $5,031,817
@@ -46,17 +46,17 @@ manic_dashboard_v2/
 ### 2. 用户增长 (user-growth)
 - **SQL 文件**: `manic_dashboard_sqls/metrics_user_growth.sql`
 - **UI 设计**: `prd/ui/UI_DESIGN_DOCUMENT.md` - 模块2
-- **状态**: ⏳ 待实现
+
 
 ### 3. 定价与胜率 (pricing-winrate)
 - **SQL 文件**: `manic_dashboard_sqls/metrics_pricing_winrate.sql`
 - **UI 设计**: `prd/ui/UI_DESIGN_DOCUMENT.md` - 模块3
-- **状态**: ⏳ 待实现
+
 
 ### 4. 风险控制 (risk-control)
 - **SQL 文件**: `manic_dashboard_sqls/metrics_risk_control.sql`
 - **UI 设计**: `prd/ui/UI_DESIGN_DOCUMENT.md` - 模块4
-- **状态**: ⏳ 待实现
+
 
 ## 快速导航
 
