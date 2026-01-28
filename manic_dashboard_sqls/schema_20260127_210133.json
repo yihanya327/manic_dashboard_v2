@@ -1,0 +1,1725 @@
+{
+  "database": "predict_market_prd_test",
+  "tables": [
+    {
+      "schema": "public",
+      "table_name": "airdrop_history",
+      "full_name": "public.airdrop_history",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint(64)",
+          "nullable": false,
+          "default": "nextval('airdrop_history_id_seq'::regclass)",
+          "position": 1
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()",
+          "position": 2
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()",
+          "position": 3
+        },
+        {
+          "name": "recipient",
+          "type": "character varying(44)",
+          "nullable": false,
+          "default": null,
+          "position": 4
+        },
+        {
+          "name": "token_mint",
+          "type": "character varying(44)",
+          "nullable": false,
+          "default": null,
+          "position": 5
+        },
+        {
+          "name": "amount",
+          "type": "bigint(64)",
+          "nullable": false,
+          "default": null,
+          "position": 6
+        },
+        {
+          "name": "status",
+          "type": "USER-DEFINED",
+          "nullable": false,
+          "default": "'pending'::airdrop_status",
+          "position": 7
+        },
+        {
+          "name": "signature",
+          "type": "character varying(88)",
+          "nullable": true,
+          "default": null,
+          "position": 8
+        },
+        {
+          "name": "error_message",
+          "type": "text",
+          "nullable": true,
+          "default": null,
+          "position": 9
+        },
+        {
+          "name": "triggered_by",
+          "type": "character varying",
+          "nullable": false,
+          "default": null,
+          "position": 10
+        }
+      ],
+      "indexes": [
+        {
+          "name": "airdrop_history_pkey",
+          "definition": "CREATE UNIQUE INDEX airdrop_history_pkey ON public.airdrop_history USING btree (id)"
+        },
+        {
+          "name": "airdrop_history_recipient_idx",
+          "definition": "CREATE INDEX airdrop_history_recipient_idx ON public.airdrop_history USING btree (recipient)"
+        }
+      ],
+      "row_count": 165,
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "schema": "public",
+      "table_name": "candle",
+      "full_name": "public.candle",
+      "columns": [
+        {
+          "name": "asset",
+          "type": "character varying(66)",
+          "nullable": false,
+          "default": null,
+          "position": 1
+        },
+        {
+          "name": "timestamp",
+          "type": "bigint(64)",
+          "nullable": false,
+          "default": null,
+          "position": 2
+        },
+        {
+          "name": "timeframe",
+          "type": "bigint(64)",
+          "nullable": false,
+          "default": null,
+          "position": 3
+        },
+        {
+          "name": "open",
+          "type": "double precision(53)",
+          "nullable": false,
+          "default": null,
+          "position": 4
+        },
+        {
+          "name": "close",
+          "type": "double precision(53)",
+          "nullable": false,
+          "default": null,
+          "position": 5
+        },
+        {
+          "name": "high",
+          "type": "double precision(53)",
+          "nullable": false,
+          "default": null,
+          "position": 6
+        },
+        {
+          "name": "low",
+          "type": "double precision(53)",
+          "nullable": false,
+          "default": null,
+          "position": 7
+        },
+        {
+          "name": "unit_close",
+          "type": "bigint(64)",
+          "nullable": false,
+          "default": null,
+          "position": 8
+        }
+      ],
+      "indexes": [
+        {
+          "name": "candle_pkey",
+          "definition": "CREATE UNIQUE INDEX candle_pkey ON public.candle USING btree (asset, \"timestamp\", timeframe)"
+        }
+      ],
+      "row_count": 71797,
+      "primary_key": [
+        "asset",
+        "timestamp",
+        "timeframe"
+      ]
+    },
+    {
+      "schema": "public",
+      "table_name": "deposit",
+      "full_name": "public.deposit",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint(64)",
+          "nullable": false,
+          "default": "nextval('deposit_id_seq'::regclass)",
+          "position": 1
+        },
+        {
+          "name": "signature",
+          "type": "character varying(88)",
+          "nullable": false,
+          "default": null,
+          "position": 2
+        },
+        {
+          "name": "wallet_address",
+          "type": "character varying(44)",
+          "nullable": false,
+          "default": null,
+          "position": 3
+        },
+        {
+          "name": "from_address",
+          "type": "character varying(44)",
+          "nullable": true,
+          "default": null,
+          "position": 4
+        },
+        {
+          "name": "amount",
+          "type": "character varying",
+          "nullable": false,
+          "default": null,
+          "position": 5
+        },
+        {
+          "name": "timestamp",
+          "type": "bigint(64)",
+          "nullable": false,
+          "default": null,
+          "position": 6
+        }
+      ],
+      "indexes": [
+        {
+          "name": "deposit_pkey",
+          "definition": "CREATE UNIQUE INDEX deposit_pkey ON public.deposit USING btree (id)"
+        },
+        {
+          "name": "deposit_signature_key",
+          "definition": "CREATE UNIQUE INDEX deposit_signature_key ON public.deposit USING btree (signature)"
+        },
+        {
+          "name": "deposit_wallet_address_timestamp_idx",
+          "definition": "CREATE INDEX deposit_wallet_address_timestamp_idx ON public.deposit USING btree (wallet_address, \"timestamp\" DESC)"
+        }
+      ],
+      "row_count": 72,
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "schema": "public",
+      "table_name": "deposit_sync_signature",
+      "full_name": "public.deposit_sync_signature",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint(64)",
+          "nullable": false,
+          "default": "nextval('deposit_sync_signature_id_seq'::regclass)",
+          "position": 1
+        },
+        {
+          "name": "user",
+          "type": "character varying(44)",
+          "nullable": false,
+          "default": null,
+          "position": 2
+        },
+        {
+          "name": "signature",
+          "type": "character varying(88)",
+          "nullable": false,
+          "default": null,
+          "position": 3
+        },
+        {
+          "name": "sync_time",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()",
+          "position": 4
+        }
+      ],
+      "indexes": [
+        {
+          "name": "deposit_sync_signature_pkey",
+          "definition": "CREATE UNIQUE INDEX deposit_sync_signature_pkey ON public.deposit_sync_signature USING btree (id)"
+        },
+        {
+          "name": "deposit_sync_signature_user_key",
+          "definition": "CREATE UNIQUE INDEX deposit_sync_signature_user_key ON public.deposit_sync_signature USING btree (\"user\")"
+        }
+      ],
+      "row_count": 48,
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "schema": "public",
+      "table_name": "feed",
+      "full_name": "public.feed",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint(64)",
+          "nullable": false,
+          "default": "nextval('feed_id_seq'::regclass)",
+          "position": 1
+        },
+        {
+          "name": "asset",
+          "type": "character varying(66)",
+          "nullable": false,
+          "default": null,
+          "position": 2
+        },
+        {
+          "name": "price",
+          "type": "bigint(64)",
+          "nullable": false,
+          "default": null,
+          "position": 3
+        },
+        {
+          "name": "conf",
+          "type": "bigint(64)",
+          "nullable": false,
+          "default": null,
+          "position": 4
+        },
+        {
+          "name": "expo",
+          "type": "integer(32)",
+          "nullable": false,
+          "default": null,
+          "position": 5
+        },
+        {
+          "name": "publish_time",
+          "type": "bigint(64)",
+          "nullable": false,
+          "default": null,
+          "position": 6
+        }
+      ],
+      "indexes": [
+        {
+          "name": "feed_asset_publish_time_idx",
+          "definition": "CREATE INDEX feed_asset_publish_time_idx ON public.feed USING btree (asset, publish_time)"
+        },
+        {
+          "name": "feed_pkey",
+          "definition": "CREATE UNIQUE INDEX feed_pkey ON public.feed USING btree (id)"
+        },
+        {
+          "name": "feed_publish_time_idx",
+          "definition": "CREATE INDEX feed_publish_time_idx ON public.feed USING btree (publish_time)"
+        }
+      ],
+      "row_count": 26188251,
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "schema": "public",
+      "table_name": "feedback",
+      "full_name": "public.feedback",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint(64)",
+          "nullable": false,
+          "default": "nextval('feedback_id_seq'::regclass)",
+          "position": 1
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()",
+          "position": 2
+        },
+        {
+          "name": "user_wallet",
+          "type": "character varying(44)",
+          "nullable": false,
+          "default": null,
+          "position": 3
+        },
+        {
+          "name": "content",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "position": 4
+        },
+        {
+          "name": "content_hash",
+          "type": "character varying(64)",
+          "nullable": false,
+          "default": null,
+          "position": 5
+        },
+        {
+          "name": "image_urls",
+          "type": "jsonb",
+          "nullable": false,
+          "default": "'[]'::jsonb",
+          "position": 6
+        },
+        {
+          "name": "ai_evaluation",
+          "type": "text",
+          "nullable": true,
+          "default": null,
+          "position": 7
+        },
+        {
+          "name": "is_valid",
+          "type": "boolean",
+          "nullable": true,
+          "default": null,
+          "position": 8
+        },
+        {
+          "name": "reward_status",
+          "type": "USER-DEFINED",
+          "nullable": false,
+          "default": "'pending'::feedback_reward_status",
+          "position": 9
+        },
+        {
+          "name": "reward_signature",
+          "type": "character varying(88)",
+          "nullable": true,
+          "default": null,
+          "position": 10
+        }
+      ],
+      "indexes": [
+        {
+          "name": "feedback_pkey",
+          "definition": "CREATE UNIQUE INDEX feedback_pkey ON public.feedback USING btree (id)"
+        },
+        {
+          "name": "feedback_reward_status_idx",
+          "definition": "CREATE INDEX feedback_reward_status_idx ON public.feedback USING btree (reward_status)"
+        },
+        {
+          "name": "feedback_user_wallet_content_hash_unique",
+          "definition": "CREATE UNIQUE INDEX feedback_user_wallet_content_hash_unique ON public.feedback USING btree (user_wallet, content_hash)"
+        },
+        {
+          "name": "feedback_user_wallet_idx",
+          "definition": "CREATE INDEX feedback_user_wallet_idx ON public.feedback USING btree (user_wallet)"
+        }
+      ],
+      "row_count": 45,
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "schema": "public",
+      "table_name": "gas_wallet_balance",
+      "full_name": "public.gas_wallet_balance",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint(64)",
+          "nullable": false,
+          "default": "nextval('gas_wallet_balance_id_seq'::regclass)",
+          "position": 1
+        },
+        {
+          "name": "wallet",
+          "type": "character varying(44)",
+          "nullable": false,
+          "default": null,
+          "position": 2
+        },
+        {
+          "name": "ts",
+          "type": "bigint(64)",
+          "nullable": false,
+          "default": null,
+          "position": 3
+        },
+        {
+          "name": "balance",
+          "type": "bigint(64)",
+          "nullable": false,
+          "default": null,
+          "position": 4
+        },
+        {
+          "name": "kind",
+          "type": "character varying(16)",
+          "nullable": false,
+          "default": null,
+          "position": 5
+        },
+        {
+          "name": "note",
+          "type": "text",
+          "nullable": true,
+          "default": null,
+          "position": 6
+        }
+      ],
+      "indexes": [
+        {
+          "name": "gas_wallet_balance_pkey",
+          "definition": "CREATE UNIQUE INDEX gas_wallet_balance_pkey ON public.gas_wallet_balance USING btree (id)"
+        },
+        {
+          "name": "gas_wallet_balance_wallet_ts_idx",
+          "definition": "CREATE INDEX gas_wallet_balance_wallet_ts_idx ON public.gas_wallet_balance USING btree (wallet, ts DESC)"
+        }
+      ],
+      "row_count": 4549,
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "schema": "public",
+      "table_name": "invite_code",
+      "full_name": "public.invite_code",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint(64)",
+          "nullable": false,
+          "default": "nextval('invite_code_id_seq'::regclass)",
+          "position": 1
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()",
+          "position": 2
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()",
+          "position": 3
+        },
+        {
+          "name": "code",
+          "type": "character varying(50)",
+          "nullable": false,
+          "default": null,
+          "position": 4
+        },
+        {
+          "name": "status",
+          "type": "boolean",
+          "nullable": false,
+          "default": "true",
+          "position": 5
+        },
+        {
+          "name": "max_uses",
+          "type": "integer(32)",
+          "nullable": false,
+          "default": "1",
+          "position": 6
+        },
+        {
+          "name": "used_count",
+          "type": "integer(32)",
+          "nullable": false,
+          "default": "0",
+          "position": 7
+        },
+        {
+          "name": "used_by",
+          "type": "ARRAY",
+          "nullable": false,
+          "default": "'{}'::character varying[]",
+          "position": 8
+        }
+      ],
+      "indexes": [
+        {
+          "name": "invite_code_code_key",
+          "definition": "CREATE UNIQUE INDEX invite_code_code_key ON public.invite_code USING btree (code)"
+        },
+        {
+          "name": "invite_code_code_status_idx",
+          "definition": "CREATE INDEX invite_code_code_status_idx ON public.invite_code USING btree (code, status)"
+        },
+        {
+          "name": "invite_code_pkey",
+          "definition": "CREATE UNIQUE INDEX invite_code_pkey ON public.invite_code USING btree (id)"
+        }
+      ],
+      "row_count": 150,
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "schema": "public",
+      "table_name": "pending_positions",
+      "full_name": "public.pending_positions",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint(64)",
+          "nullable": true,
+          "default": null,
+          "position": 1
+        },
+        {
+          "name": "owner",
+          "type": "character varying(44)",
+          "nullable": true,
+          "default": null,
+          "position": 2
+        },
+        {
+          "name": "position_id",
+          "type": "character varying(44)",
+          "nullable": true,
+          "default": null,
+          "position": 3
+        },
+        {
+          "name": "asset",
+          "type": "text",
+          "nullable": true,
+          "default": null,
+          "position": 4
+        },
+        {
+          "name": "strike_price",
+          "type": "numeric",
+          "nullable": true,
+          "default": null,
+          "position": 5
+        },
+        {
+          "name": "direction",
+          "type": "text",
+          "nullable": true,
+          "default": null,
+          "position": 6
+        },
+        {
+          "name": "premium",
+          "type": "numeric",
+          "nullable": true,
+          "default": null,
+          "position": 7
+        },
+        {
+          "name": "odds",
+          "type": "numeric",
+          "nullable": true,
+          "default": null,
+          "position": 8
+        },
+        {
+          "name": "payout",
+          "type": "numeric",
+          "nullable": true,
+          "default": null,
+          "position": 9
+        },
+        {
+          "name": "bet_amount",
+          "type": "double precision(53)",
+          "nullable": true,
+          "default": null,
+          "position": 10
+        },
+        {
+          "name": "open_time",
+          "type": "bigint(64)",
+          "nullable": true,
+          "default": null,
+          "position": 11
+        },
+        {
+          "name": "expiry_time",
+          "type": "bigint(64)",
+          "nullable": true,
+          "default": null,
+          "position": 12
+        },
+        {
+          "name": "expiry_time_readable",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "default": null,
+          "position": 13
+        },
+        {
+          "name": "mode",
+          "type": "text",
+          "nullable": true,
+          "default": null,
+          "position": 14
+        },
+        {
+          "name": "leverage",
+          "type": "numeric",
+          "nullable": true,
+          "default": null,
+          "position": 15
+        }
+      ],
+      "indexes": [],
+      "row_count": 0
+    },
+    {
+      "schema": "public",
+      "table_name": "platform_auth_nonce",
+      "full_name": "public.platform_auth_nonce",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint(64)",
+          "nullable": false,
+          "default": "nextval('platform_auth_nonce_id_seq'::regclass)",
+          "position": 1
+        },
+        {
+          "name": "wallet_address",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "position": 2
+        },
+        {
+          "name": "nonce",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "position": 3
+        },
+        {
+          "name": "message",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "position": 4
+        },
+        {
+          "name": "expires_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": null,
+          "position": 5
+        },
+        {
+          "name": "used_at",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "default": null,
+          "position": 6
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()",
+          "position": 7
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_platform_auth_nonce_expires_at",
+          "definition": "CREATE INDEX idx_platform_auth_nonce_expires_at ON public.platform_auth_nonce USING btree (expires_at)"
+        },
+        {
+          "name": "idx_platform_auth_nonce_wallet_expires_used",
+          "definition": "CREATE INDEX idx_platform_auth_nonce_wallet_expires_used ON public.platform_auth_nonce USING btree (wallet_address, expires_at, used_at)"
+        },
+        {
+          "name": "platform_auth_nonce_pkey",
+          "definition": "CREATE UNIQUE INDEX platform_auth_nonce_pkey ON public.platform_auth_nonce USING btree (id)"
+        },
+        {
+          "name": "uq_platform_auth_nonce_wallet_nonce",
+          "definition": "CREATE UNIQUE INDEX uq_platform_auth_nonce_wallet_nonce ON public.platform_auth_nonce USING btree (wallet_address, nonce)"
+        }
+      ],
+      "row_count": 9,
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "constraint_name": "fk_platform_auth_nonce_wallet",
+          "column": "wallet_address",
+          "references": "public.platform_wallet_whitelist(wallet_address)"
+        }
+      ]
+    },
+    {
+      "schema": "public",
+      "table_name": "platform_wallet_whitelist",
+      "full_name": "public.platform_wallet_whitelist",
+      "columns": [
+        {
+          "name": "wallet_address",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "position": 1
+        },
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "nullable": false,
+          "default": "true",
+          "position": 2
+        },
+        {
+          "name": "remark",
+          "type": "text",
+          "nullable": true,
+          "default": null,
+          "position": 3
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()",
+          "position": 4
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()",
+          "position": 5
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_platform_wallet_whitelist_enabled",
+          "definition": "CREATE INDEX idx_platform_wallet_whitelist_enabled ON public.platform_wallet_whitelist USING btree (enabled)"
+        },
+        {
+          "name": "platform_wallet_whitelist_pkey",
+          "definition": "CREATE UNIQUE INDEX platform_wallet_whitelist_pkey ON public.platform_wallet_whitelist USING btree (wallet_address)"
+        }
+      ],
+      "row_count": 6,
+      "primary_key": [
+        "wallet_address"
+      ]
+    },
+    {
+      "schema": "public",
+      "table_name": "position",
+      "full_name": "public.position",
+      "columns": [
+        {
+          "name": "id",
+          "type": "character varying(44)",
+          "nullable": false,
+          "default": null,
+          "position": 1
+        },
+        {
+          "name": "ts",
+          "type": "bigint(64)",
+          "nullable": false,
+          "default": null,
+          "position": 2
+        },
+        {
+          "name": "owner",
+          "type": "character varying(44)",
+          "nullable": false,
+          "default": null,
+          "position": 3
+        },
+        {
+          "name": "feed_id",
+          "type": "character varying",
+          "nullable": false,
+          "default": null,
+          "position": 4
+        },
+        {
+          "name": "status",
+          "type": "USER-DEFINED",
+          "nullable": false,
+          "default": null,
+          "position": 5
+        },
+        {
+          "name": "attemp_try",
+          "type": "integer(32)",
+          "nullable": false,
+          "default": null,
+          "position": 6
+        },
+        {
+          "name": "end_time",
+          "type": "bigint(64)",
+          "nullable": false,
+          "default": "0",
+          "position": 7
+        },
+        {
+          "name": "mode",
+          "type": "USER-DEFINED",
+          "nullable": false,
+          "default": "'single'::position_mode",
+          "position": 8
+        }
+      ],
+      "indexes": [
+        {
+          "name": "position_pkey",
+          "definition": "CREATE UNIQUE INDEX position_pkey ON public.\"position\" USING btree (id)"
+        }
+      ],
+      "row_count": 11714,
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "schema": "public",
+      "table_name": "setting",
+      "full_name": "public.setting",
+      "columns": [
+        {
+          "name": "key",
+          "type": "character varying",
+          "nullable": false,
+          "default": null,
+          "position": 1
+        },
+        {
+          "name": "value",
+          "type": "character varying",
+          "nullable": false,
+          "default": null,
+          "position": 2
+        }
+      ],
+      "indexes": [
+        {
+          "name": "setting_pkey",
+          "definition": "CREATE UNIQUE INDEX setting_pkey ON public.setting USING btree (key)"
+        }
+      ],
+      "row_count": 20,
+      "primary_key": [
+        "key"
+      ]
+    },
+    {
+      "schema": "public",
+      "table_name": "txn",
+      "full_name": "public.txn",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint(64)",
+          "nullable": false,
+          "default": "nextval('txn_id_seq'::regclass)",
+          "position": 1
+        },
+        {
+          "name": "ts",
+          "type": "bigint(64)",
+          "nullable": false,
+          "default": null,
+          "position": 2
+        },
+        {
+          "name": "owner",
+          "type": "character varying(44)",
+          "nullable": false,
+          "default": null,
+          "position": 3
+        },
+        {
+          "name": "kind",
+          "type": "USER-DEFINED",
+          "nullable": false,
+          "default": null,
+          "position": 4
+        },
+        {
+          "name": "amount",
+          "type": "bigint(64)",
+          "nullable": false,
+          "default": null,
+          "position": 5
+        },
+        {
+          "name": "ui_amount",
+          "type": "double precision(53)",
+          "nullable": false,
+          "default": null,
+          "position": 6
+        },
+        {
+          "name": "sig",
+          "type": "character varying(88)",
+          "nullable": false,
+          "default": null,
+          "position": 7
+        },
+        {
+          "name": "metadata",
+          "type": "jsonb",
+          "nullable": false,
+          "default": null,
+          "position": 8
+        },
+        {
+          "name": "position_id",
+          "type": "character varying(44)",
+          "nullable": true,
+          "default": null,
+          "position": 9
+        }
+      ],
+      "indexes": [
+        {
+          "name": "txn_owner_ts_idx",
+          "definition": "CREATE INDEX txn_owner_ts_idx ON public.txn USING btree (owner, ts DESC)"
+        },
+        {
+          "name": "txn_pkey",
+          "definition": "CREATE UNIQUE INDEX txn_pkey ON public.txn USING btree (id)"
+        },
+        {
+          "name": "txn_sig_kind_position_id_unique",
+          "definition": "CREATE UNIQUE INDEX txn_sig_kind_position_id_unique ON public.txn USING btree (sig, kind, position_id)"
+        }
+      ],
+      "row_count": 23422,
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "schema": "public",
+      "table_name": "user",
+      "full_name": "public.user",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint(64)",
+          "nullable": false,
+          "default": "nextval('user_id_seq'::regclass)",
+          "position": 1
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()",
+          "position": 2
+        },
+        {
+          "name": "turnkey_user_id",
+          "type": "character varying",
+          "nullable": false,
+          "default": null,
+          "position": 3
+        },
+        {
+          "name": "turnkey_org_id",
+          "type": "character varying",
+          "nullable": false,
+          "default": null,
+          "position": 4
+        },
+        {
+          "name": "turnkey_name",
+          "type": "character varying",
+          "nullable": false,
+          "default": null,
+          "position": 5
+        },
+        {
+          "name": "turnkey_solana",
+          "type": "character varying(44)",
+          "nullable": false,
+          "default": null,
+          "position": 6
+        },
+        {
+          "name": "turnkey_evm",
+          "type": "character varying(42)",
+          "nullable": false,
+          "default": null,
+          "position": 7
+        },
+        {
+          "name": "oauth",
+          "type": "USER-DEFINED",
+          "nullable": false,
+          "default": null,
+          "position": 8
+        },
+        {
+          "name": "email",
+          "type": "character varying",
+          "nullable": true,
+          "default": null,
+          "position": 9
+        },
+        {
+          "name": "wallet",
+          "type": "character varying(44)",
+          "nullable": true,
+          "default": null,
+          "position": 10
+        }
+      ],
+      "indexes": [
+        {
+          "name": "user_email_idx",
+          "definition": "CREATE INDEX user_email_idx ON public.\"user\" USING btree (email)"
+        },
+        {
+          "name": "user_oauth_idx",
+          "definition": "CREATE INDEX user_oauth_idx ON public.\"user\" USING btree (oauth)"
+        },
+        {
+          "name": "user_pkey",
+          "definition": "CREATE UNIQUE INDEX user_pkey ON public.\"user\" USING btree (id)"
+        },
+        {
+          "name": "user_turnkey_solana_unique",
+          "definition": "CREATE UNIQUE INDEX user_turnkey_solana_unique ON public.\"user\" USING btree (turnkey_solana)"
+        },
+        {
+          "name": "user_turnkey_user_id_unique",
+          "definition": "CREATE UNIQUE INDEX user_turnkey_user_id_unique ON public.\"user\" USING btree (turnkey_user_id)"
+        },
+        {
+          "name": "user_wallet_idx",
+          "definition": "CREATE INDEX user_wallet_idx ON public.\"user\" USING btree (wallet)"
+        }
+      ],
+      "row_count": 165,
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "schema": "public",
+      "table_name": "whitelist",
+      "full_name": "public.whitelist",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint(64)",
+          "nullable": false,
+          "default": "nextval('whitelist_id_seq'::regclass)",
+          "position": 1
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()",
+          "position": 2
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()",
+          "position": 3
+        },
+        {
+          "name": "type",
+          "type": "USER-DEFINED",
+          "nullable": false,
+          "default": null,
+          "position": 4
+        },
+        {
+          "name": "value",
+          "type": "character varying",
+          "nullable": false,
+          "default": null,
+          "position": 5
+        },
+        {
+          "name": "active",
+          "type": "boolean",
+          "nullable": false,
+          "default": "true",
+          "position": 6
+        }
+      ],
+      "indexes": [
+        {
+          "name": "whitelist_pkey",
+          "definition": "CREATE UNIQUE INDEX whitelist_pkey ON public.whitelist USING btree (id)"
+        },
+        {
+          "name": "whitelist_type_value_active_idx",
+          "definition": "CREATE INDEX whitelist_type_value_active_idx ON public.whitelist USING btree (type, value, active)"
+        },
+        {
+          "name": "whitelist_type_value_unique",
+          "definition": "CREATE UNIQUE INDEX whitelist_type_value_unique ON public.whitelist USING btree (type, value)"
+        }
+      ],
+      "row_count": 3362,
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "schema": "public",
+      "table_name": "withdraw",
+      "full_name": "public.withdraw",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint(64)",
+          "nullable": false,
+          "default": "nextval('withdraw_id_seq'::regclass)",
+          "position": 1
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()",
+          "position": 2
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()",
+          "position": 3
+        },
+        {
+          "name": "from_address",
+          "type": "character varying(44)",
+          "nullable": false,
+          "default": null,
+          "position": 4
+        },
+        {
+          "name": "to_address",
+          "type": "character varying(44)",
+          "nullable": false,
+          "default": null,
+          "position": 5
+        },
+        {
+          "name": "amount",
+          "type": "bigint(64)",
+          "nullable": false,
+          "default": null,
+          "position": 6
+        },
+        {
+          "name": "ui_amount",
+          "type": "character varying",
+          "nullable": false,
+          "default": null,
+          "position": 7
+        },
+        {
+          "name": "status",
+          "type": "USER-DEFINED",
+          "nullable": false,
+          "default": "'pending'::withdraw_status",
+          "position": 8
+        },
+        {
+          "name": "signature",
+          "type": "character varying(88)",
+          "nullable": true,
+          "default": null,
+          "position": 9
+        },
+        {
+          "name": "error_message",
+          "type": "text",
+          "nullable": true,
+          "default": null,
+          "position": 10
+        }
+      ],
+      "indexes": [
+        {
+          "name": "withdraw_from_address_idx",
+          "definition": "CREATE INDEX withdraw_from_address_idx ON public.withdraw USING btree (from_address)"
+        },
+        {
+          "name": "withdraw_pkey",
+          "definition": "CREATE UNIQUE INDEX withdraw_pkey ON public.withdraw USING btree (id)"
+        }
+      ],
+      "row_count": 2,
+      "primary_key": [
+        "id"
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "schema": "public",
+      "name": "coverage_ratio",
+      "type": "FUNCTION",
+      "return_type": "numeric"
+    },
+    {
+      "schema": "public",
+      "name": "emergency_alert_count",
+      "type": "FUNCTION",
+      "return_type": "bigint"
+    },
+    {
+      "schema": "public",
+      "name": "get_all_risk_indicators",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_avg_odds_by_leverage",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_avg_odds_by_leverage_asset",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_avg_odds_by_leverage_trend",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_avg_return_rate_by_leverage",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_emergency_risk_alerts",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_leverage_distribution",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_leverage_distribution_by_asset",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_leverage_distribution_by_direction",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_leverage_distribution_historical",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_leverage_distribution_today",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_leverage_distribution_trend",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_leverage_summary",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_leverage_summary_v2",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_leverage_usage_trend",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_odds_by_multiplier_historical",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_odds_by_multiplier_today",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_order_volume_by_mode",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_order_volume_by_mode_asset",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_order_volume_by_mode_trend",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_orders_by_asset_hour_multiplier_today",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_orders_by_multiplier_trend",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_orders_by_odds_category_historical",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_pending_positions_by_mode",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_platform_profit_by_mode",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_platform_profit_by_mode_asset",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_platform_profit_by_mode_trend",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_platform_profit_by_odds_trend",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_platform_profit_trend_by_multiplier",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_position_summary",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_position_summary_total",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_price_difference_by_multiplier_historical",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_price_difference_by_multiplier_today",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_price_difference_distribution_historical",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_price_difference_distribution_today",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_price_difference_summary_by_asset_historical",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_price_difference_summary_by_asset_today",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_price_difference_summary_historical",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_price_difference_summary_today",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_price_difference_trend_by_asset_historical",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_price_difference_trend_by_asset_today",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_price_sigma2_trend_historical",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_price_sigma2_trend_today",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_trend_by_day_historical",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_user_leverage_preference",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_user_leverage_usage",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_user_winrate_by_leverage",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_user_winrate_by_mode",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_user_winrate_by_mode_asset",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_user_winrate_by_mode_trend",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_win_payout_rate_by_multiplier_historical",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_win_payout_rate_by_multiplier_today",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_winrate_by_leverage",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_winrate_by_leverage_asset",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_winrate_by_leverage_direction",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_winrate_by_leverage_trend",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_winrate_by_multiplier_historical",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "get_winrate_by_multiplier_today",
+      "type": "FUNCTION",
+      "return_type": "record"
+    },
+    {
+      "schema": "public",
+      "name": "high_risk_position_percentage",
+      "type": "FUNCTION",
+      "return_type": "numeric"
+    },
+    {
+      "schema": "public",
+      "name": "long_short_ratio",
+      "type": "FUNCTION",
+      "return_type": "text"
+    },
+    {
+      "schema": "public",
+      "name": "max_theoretical_payout",
+      "type": "FUNCTION",
+      "return_type": "numeric"
+    },
+    {
+      "schema": "public",
+      "name": "platform_total_funds",
+      "type": "FUNCTION",
+      "return_type": "numeric"
+    },
+    {
+      "schema": "public",
+      "name": "price_concentration",
+      "type": "FUNCTION",
+      "return_type": "numeric"
+    },
+    {
+      "schema": "public",
+      "name": "real_time_expected_payout",
+      "type": "FUNCTION",
+      "return_type": "numeric"
+    },
+    {
+      "schema": "public",
+      "name": "real_time_expected_profit",
+      "type": "FUNCTION",
+      "return_type": "numeric"
+    },
+    {
+      "schema": "public",
+      "name": "update_updated_at_column",
+      "type": "FUNCTION",
+      "return_type": "trigger"
+    }
+  ],
+  "views": [
+    {
+      "schema": "public",
+      "name": "pending_positions"
+    }
+  ]
+}
